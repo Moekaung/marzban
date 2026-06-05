@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark">
+  <title>SUB • {{ user.username }}</title>
+
+  <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/samimifar/worldwithoutlimit@main/user-solid.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#020617;
+      --bg1:#050a1b;
+      --tx:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.65);
+      --c1:#22d3ee;
+      --c2:#a78bfa;
+      --c3:#fb7185;
+      --glass: rgba(255,255,255,.06);
+      --bd: rgba(255,255,255,.12);
+      --shadow: 0 28px 80px rgba(0,0,0,.60);
+      --shadow2: 0 12px 30px rgba(0,0,0,.45);
+      --r: 30px;
+    }
+
+    *{ box-sizing:border-box; margin:0; padding:0; font-family:'Plus Jakarta Sans',sans-serif; -webkit-tap-highlight-color: transparent; }
+    ::-webkit-scrollbar{ display:none; }
+
+    body{
+      min-height:100vh;
+      color:var(--tx);
+      background: radial-gradient(900px 700px at 10% 0%, rgba(34,211,238,.22), transparent 60%),
+                  radial-gradient(900px 700px at 90% 0%, rgba(167,139,250,.22), transparent 60%),
+                  radial-gradient(900px 700px at 50% 110%, rgba(251,113,133,.16), transparent 60%),
+                  linear-gradient(180deg, #050a1b, #020617);
+      background-attachment: fixed;
+      overflow-x:hidden;
+    }
+
+    .container{
+      width:100%;
+      max-width: 680px;
+      margin:0 auto;
+      padding: 28px 16px 40px;
+      position:relative;
+      z-index:2;
+    }
+
+    .hud{
+      position:relative;
+      border-radius: var(--r);
+      background: rgba(0,0,0,.30);
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+    }
+
+    .wrap{
+      position:relative;
+      padding: 18px;
+      z-index:1;
+    }
+
+    .badge{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.80);
+      font-weight: 800;
+      font-size: 12px;
+      margin: 0 auto 14px;
+    }
+    .badge i{ color: var(--c1); }
+
+    .title{
+      margin-top: 8px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      line-height: 1.06;
+      text-align: center;
+    }
+
+    .glitch{
+      position:relative;
+      display:inline-block;
+    }
+    .glitch::before,
+    .glitch::after{
+      content: attr(data-text);
+      position:absolute;
+      left:0; top:0;
+      width:100%;
+      pointer-events:none;
+      opacity:.55;
+      mix-blend-mode: screen;
+    }
+    .glitch::before{
+      color: rgba(34,211,238,.90);
+      transform: translate(1px,-1px);
+      animation: glitch 1.9s infinite linear alternate-reverse;
+    }
+    .glitch::after{
+      color: rgba(251,113,133,.75);
+      transform: translate(-1px,1px);
+      animation: glitch 1.5s infinite linear alternate;
+    }
+    @keyframes glitch{
+      0%{ clip-path: inset(0 0 92% 0); }
+      12%{ clip-path: inset(10% 0 72% 0); }
+      24%{ clip-path: inset(40% 0 40% 0); }
+      36%{ clip-path: inset(70% 0 10% 0); }
+      48%{ clip-path: inset(8% 0 78% 0); }
+      60%{ clip-path: inset(55% 0 25% 0); }
+      72%{ clip-path: inset(18% 0 62% 0); }
+      84%{ clip-path: inset(76% 0 6% 0); }
+      100%{ clip-path: inset(32% 0 52% 0); }
+    }
+
+    .status-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 7px 10px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing:.6px;
+      text-transform: uppercase;
+      margin-left: 10px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      vertical-align: middle;
+    }
+
+    .subline{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .card{
+      position:relative;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--shadow2);
+    }
+
+    .card-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .icon{
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      display:flex; align-items:center; justify-content:center;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.25);
+    }
+    .icon i{ color: var(--c1); }
+    .icon.pink i{ color: var(--c3); }
+
+    .label{ margin-top: 10px; color: rgba(255,255,255,.62); font-size: 12px; }
+    .value{ margin-top: 4px; font-size: 16px; font-weight: 900; }
+
+    .subcard{
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow2);
+    }
+    .subrow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .suburl{
+      font-size: 12px;
+      color: rgba(255,255,255,.90);
+      max-width: 68%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      /* ဒါလေးထည့်လိုက်တယ် - link မသွားအောင် */
+      pointer-events: none;
+      cursor: default;
+      text-decoration: none;
+    }
+
+    .tabs{
+      margin-top: 16px;
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 26px;
+      padding: 14px;
+    }
+
+    .tab-header{
+      display:flex;
+      padding: 6px;
+      border-radius: 18px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.10);
+      gap: 6px;
+    }
+
+    .tab-btn{
+      flex:1;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,.62);
+      padding: 10px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-size: 12px;
+      font-weight: 900;
+      transition: 0.14s;
+    }
+    .tab-btn.active{
+      background: linear-gradient(135deg, rgba(34,211,238,.24), rgba(167,139,250,.20));
+      color: rgba(255,255,255,.95);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+
+    .tab-content{ display:none; padding-top: 14px; }
+    .tab-content.active{ display:block; }
+
+    .app-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .app-btn{
+      text-decoration:none;
+      color: rgba(255,255,255,.92);
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 18px;
+      padding: 12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 900;
+      transition: 0.14s;
+    }
+    .app-btn:hover{ transform: translateY(-2px); }
+
+    .btn{
+      width: 100%;
+      border:none;
+      cursor:pointer;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      font-weight: 900;
+      color: rgba(255,255,255,.95);
+      background: linear-gradient(135deg, rgba(34,211,238,.26), rgba(167,139,250,.22));
+      border: 1px solid rgba(255,255,255,.16);
+      margin-top: 8px;
+      transition: 0.14s;
+    }
+    .btn:hover{ transform: translateY(-2px); }
+    .btn.green{ background: linear-gradient(135deg, rgba(16,185,129,.34), rgba(34,211,238,.16)); }
+    .btn.dark{ background: rgba(0,0,0,.20); }
+
+    .support{
+      margin-top: 16px;
+      display:flex;
+      justify-content:center;
+    }
+    .support a{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      text-decoration:none;
+      font-weight: 900;
+      color: rgba(10,12,18,.95);
+      background: #fff;
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+      transition: 0.14s;
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.62);
+      border: 1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(10px);
+      color: rgba(255,255,255,.92);
+      font-size: 12px;
+      font-weight: 900;
+      z-index: 9999;
+      transition: 0.14s;
+    }
+    .toast.show{
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 460px){
+      .grid2, .app-grid{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hud">
+      <div class="wrap">
+        <div class="badge">
+          <i class="fa-solid fa-rabbit"></i>
+          <span>WhiteProxyMM မှ ကြိုဆိုပါတယ်</span>
+        </div>
+
+        <div class="title">
+          <span class="glitch" data-text="{{ user.username }}">{{ user.username }}</span><br><br>
+          <span class="status-chip" id="statusChip">
+            <span id="statusEmoji">✅</span>
+            <b id="statusText">{{ user.status }}</b>
+          </span>
+        </div>
+
+        <div class="subline">
+          နိုင်ငံအလိုက် ရွေးချယ်အသုံးပြုနိုင်ပါတယ်။ အောက်ကလင့်ခ်တွေကို သင့်စက်နှင့် ကိုက်ညီတဲ့လင့်ခ်ကို နှိပ်ပြီး အသုံးပြုနိုင်ပါတယ်။
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="card-head">
+              <div class="icon"><i class="fa-solid fa-chart-pie"></i></div>
+              <div style="color:rgba(255,255,255,.55);font-size:11px;">DATA</div>
+            </div>
+            <div class="label">Data Usage</div>
+            <div class="value" id="dataUsage">{{ user.used_traffic }}</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="icon pink"><i class="fa-solid fa-calendar-alt"></i></div>
+              <div style="color:rgba(255,255,255,.55);font-size:11px;">EXPIRE</div>
+            </div>
+            <div class="label">Expiry Date</div>
+            <div class="value" id="expireDate">{{ user.expire }}</div>
+          </div>
+        </div>
+
+
+
+        <div class="tabs">
+          <div class="tab-header">
+            <button class="tab-btn active" data-tab="android">Android</button>
+            <button class="tab-btn" data-tab="ios">iOS</button>
+            <button class="tab-btn" data-tab="win">Windows</button>
+            <button class="tab-btn" data-tab="linux">Linux</button>
+          </div>
+
+          <div id="android" class="tab-content active">
+            <div class="app-grid">
+              <a href="https://dot.karing.app/client.html?tag=android-stable" target="_blank" class="app-btn"><i class="fab fa-google-play"></i> Karing ကို install လုပ်ရန်</a>
+              <a href="https://play.google.com/store/apps/details?id=app.hiddify.com" target="_blank" class="app-btn"><i class="fab fa-google-play"></i> Hiddify ကို install လုပ်ရန်</a>
+            </div>
+            <button class="btn green" onclick="window.open('hiddify://install-config?url={{ user.subscription_url }}#{{ user.username }}')"><i class="fa-solid fa-plus-circle"></i> Add to Hiddify</button>
+            <button class="btn" onclick="window.open('karing://install-config?url={{ user.subscription_url }}#{{ user.username }}')"><i class="fa-solid fa-plus-circle"></i> Add to Karing</button>
+          </div>
+
+          <div id="ios" class="tab-content">
+            <div class="app-grid">
+              <a href="https://apps.apple.com/us/app/karing/id6472431552" target="_blank" class="app-btn"><i class="fab fa-apple"></i> Karing ကို install လုပ်ရန်</a>
+              <a href="https://apps.apple.com/us/app/hiddify-proxy-vpn/id6596777532" target="_blank" class="app-btn"><i class="fab fa-apple"></i> Hiddify ကို install လုပ်ရန်</a>
+            </div>
+            <button class="btn green" onclick="window.open('hiddify://install-config?url={{ user.subscription_url }}#{{ user.username }}')"><i class="fa-solid fa-plus-circle"></i> Add to Hiddify</button>
+            <button class="btn" onclick="window.open('karing://install-config?url={{ user.subscription_url }}#{{ user.username }}')"><i class="fa-solid fa-plus-circle"></i> Add to Karing</button>
+          </div>
+
+          <div id="win" class="tab-content">
+            <div class="app-grid">
+              <a href="https://dot.karing.app/client.html?tag=windows-installer-stable" target="_blank" class="app-btn"><i class="fab fa-windows"></i> Karing ကို install လုပ်ရန်</a>
+              <a href="https://github.com/hiddify/hiddify-next/releases/latest" target="_blank" class="app-btn"><i class="fab fa-windows"></i> Hiddify ကို install လုပ်ရန်</a>
+            </div>
+            <button class="btn green" onclick="window.open('hiddify://install-config?url={{ user.subscription_url }}#{{ user.username }}')"><i class="fa-solid fa-plus-circle"></i> Add to Hiddify</button>
+            <button class="btn" onclick="window.open('karing://install-config?url={{ user.subscription_url }}#{{ user.username }}')"><i class="fa-solid fa-plus-circle"></i> Add to Karing</button>
+          </div>
+
+          <div id="linux" class="tab-content">
+            <div class="app-grid">
+              <a href="https://dot.karing.app/client.html?tag=windows-installer-stable" target="_blank" class="app-btn"><i class="fab fa-linux"></i> Karing ကို install လုပ်ရန်</a>
+              <a href="https://github.com/hiddify/hiddify-next/releases/latest" target="_blank" class="app-btn"><i class="fab fa-linux"></i> Hiddify ကို install လုပ်ရန်</a>
+            </div>
+            <button class="btn green" onclick="window.open('hiddify://install-config?url={{ user.subscription_url }}#{{ user.username }}')"><i class="fa-solid fa-plus-circle"></i> Add to Hiddify</button>
+            <button class="btn" onclick="window.open('karing://install-config?url={{ user.subscription_url }}#{{ user.username }}')"><i class="fa-solid fa-plus-circle"></i> Add to Karing</button>
+          </div>
+        </div>
+
+        <div class="support">
+          <a href="javascript:void(0)" id="supportBtn"><i class="fa-solid fa-headset"></i> Contact Support</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied ✅</div>
+
+  <script>
+    const SupportID = "https://t.me/whiteproxymm";
+
+    // Toast function
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1400);
+    }
+
+    // Format bytes to human readable
+    function formatBytes(bytes) {
+      if (bytes === 0 || !bytes) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // Format timestamp to date
+    function formatDate(timestamp) {
+      if (!timestamp || timestamp === '0' || timestamp === 0) return 'Unlimited';
+      try {
+        const date = new Date(parseInt(timestamp) * 1000);
+        if (isNaN(date.getTime())) return 'Invalid Date';
+        return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      } catch {
+        return 'Unlimited';
+      }
+    }
+
+    // Update status chip colors
+    function updateStatusChip() {
+      const chip = document.getElementById('statusChip');
+      const emoji = document.getElementById('statusEmoji');
+      const statusText = document.getElementById('statusText');
+      const status = "{{ user.status }}".toLowerCase();
+
+      const statusMap = {
+        active: { emoji: '✅', bg: 'rgba(74,222,128,.18)', border: 'rgba(74,222,128,.35)', color: 'rgba(74,222,128,.95)' },
+        disabled: { emoji: '❌', bg: 'rgba(251,113,133,.14)', border: 'rgba(251,113,133,.28)', color: 'rgba(251,113,133,.95)' },
+        expired: { emoji: '🪫', bg: 'rgba(251,191,36,.14)', border: 'rgba(251,191,36,.26)', color: ' rgba(251,191,36,.95)' },
+        limited: { emoji: '⌛️', bg: 'rgba(34,211,238,.12)', border: 'rgba(34,211,238,.24)', color: 'rgba(34,211,238,.95)' }
+      };
+
+      const style = statusMap[status] || { emoji: '🔌', bg: 'rgba(167,139,250,.12)', border: 'rgba(167,139,250,.24)', color: 'rgba(167,139,250,.95)' };
+
+      if (emoji) emoji.textContent = style.emoji;
+      if (chip) {
+        chip.style.background = style.bg;
+        chip.style.borderColor = style.border;
+        chip.style.color = style.color;
+      }
+    }
+
+    // Update displayed values
+    function updateDisplayValues() {
+      // Format data usage
+      const dataEl = document.getElementById('dataUsage');
+      if (dataEl) {
+        const bytes = parseInt("{{ user.used_traffic }}") || 0;
+        dataEl.textContent = formatBytes(bytes);
+      }
+
+      // Format expiry date
+      const expireEl = document.getElementById('expireDate');
+      if (expireEl) {
+        const timestamp = "{{ user.expire }}";
+        expireEl.textContent = formatDate(timestamp);
+      }
+
+      // Update status chip
+      updateStatusChip();
+    }
+
+    // Copy subscription URL
+    function initCopyButton() {
+      const copyBtn = document.getElementById('copySubBtn');
+      const subUrlSpan = document.getElementById('subUrl');
+      const subUrl = "{{ user.subscription_url }}";
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(subUrl);
+            showToast('Subscription URL copied ✅');
+          } catch {
+            showToast('Copy failed ❌');
+          }
+        });
+      }
+    }
+
+    // Tabs functionality
+    function initTabs() {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const contents = document.querySelectorAll('.tab-content');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const tabId = tab.dataset.tab;
+
+          tabs.forEach(t => t.classList.remove('active'));
+          contents.forEach(c => c.classList.remove('active'));
+
+          tab.classList.add('active');
+          document.getElementById(tabId).classList.add('active');
+        });
+      });
+    }
+
+    // Initialize everything when DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      updateDisplayValues();
+      initCopyButton();
+      initTabs();
+
+      // Support button
+      const supportBtn = document.getElementById('supportBtn');
+      if (supportBtn) {
+        supportBtn.addEventListener('click', () => window.open(SupportID, '_blank'));
+      }
+    });
+  </script>
+</body>
